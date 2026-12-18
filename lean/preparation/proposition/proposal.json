@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $m=5,6$, does there exists a 3-primitive 1-normal polynomial over $\\mathbb F_q$ of degree $m$ with last two prescribed coefficients ?",
+      "id": "degree-six",
+      "lean_fragment": "Nat.card K = q → Module.finrank K L = 6 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The second bullet leaves the field and coefficient-pair quantifiers implicit. With $m=6$, the range is all prime powers with $q\\equiv1$ or $2\\pmod 3$. The congruences $q^4\\equiv1\\pmod 3$ and $q\\equiv1\\pmod 4$ belong to the preceding degree-four question.",
+      "id": "field-scope",
+      "lean_fragment": "∀ (K L : Type) [Field K] [Finite K] [Field L] [Finite L] [Algebra K L],\n    ∀ q : ℕ, Nat.card K = q → Module.finrank K L = 6 →\n      3 ∣ q ^ 6 - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the paper’s parameters $a\\in\\mathbb F_q$ and $b\\in\\mathbb F_q^\\times$, the actual coefficients are $c_1=-a$ and $c_0=b$.",
+      "id": "coefficient-pair",
+      "lean_fragment": "∀ a b : K, b ≠ 0 →\n        ∃ x : L, orderOf x = (q ^ 6 - 1) / 3 ∧\n          Algebra.trace K L x⁻¹ = a * b⁻¹ ∧\n          Algebra.norm K x = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The root $x$ must have exact multiplicative order $(q^6-1)/3$",
+      "id": "multiplicative-order",
+      "lean_fragment": "∃ x : L, orderOf x = (q ^ 6 - 1) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "relative inverse trace $\\operatorname{Tr}_{\\mathbb F_{q^6}/\\mathbb F_q}(x^{-1})=a/b$",
+      "id": "inverse-trace",
+      "lean_fragment": "Algebra.trace K L x⁻¹ = a * b⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "relative norm $\\operatorname{N}_{\\mathbb F_{q^6}/\\mathbb F_q}(x)=b$",
+      "id": "norm",
+      "lean_fragment": "Algebra.norm K x = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The span over $\\mathbb F_q$ of $x^{q^i}$ for $0\\le i<6$ must have dimension exactly five. This dimension forces $x$ to have degree six because each proper intermediate field has degree at most three over $\\mathbb F_q$.",
+      "id": "conjugate-rank",
+      "lean_fragment": "Module.finrank K\n            (Submodule.span K (Set.range fun i : Fin 6 => x ^ (q ^ i.val))) = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a monic irreducible polynomial of degree six over $\\mathbb F_q$ with those coefficients whose root is 3-primitive and 1-normal in $\\mathbb F_{q^6}$ over $\\mathbb F_q$?",
+      "id": "polynomial-existence",
+      "lean_fragment": "∃ x : L, orderOf x = (q ^ 6 - 1) / 3 ∧\n          Algebra.trace K L x⁻¹ = a * b⁻¹ ∧\n          Algebra.norm K x = b ∧\n          Module.finrank K\n            (Submodule.span K (Set.range fun i : Fin 6 => x ^ (q ^ i.val))) = 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec94111d4edd1ebfe596933efdba4810c328c7c3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen entry isolates the degree-six question, explains the universal field and coefficient range adopted from the paper, and records the equivalent existence statement in Lean. The source review supports that correspondence. A verified solution has yet to be established in this review.",
+      "credit": "Kaustav Chatterjee, Rajendra K. Sharma, and Shailesh K. Tiwari posed this question in the open problems section of their April 2025 paper. Their preceding section supplies the coefficient and field context.",
+      "motivation": "Finite fields have many irreducible polynomials, but demanding a particular multiplicative order and a nearly complete span of conjugates makes it harder to choose their coefficients freely. This question asks if both of the last two coefficients can be prescribed in degree six over every eligible finite field, with a nonzero constant coefficient.",
+      "statement": "The original question on page 17 covers both degrees.\n\n> For $m=5,6$, does there exists a 3-primitive 1-normal polynomial over $\\mathbb F_q$ of degree $m$ with last two prescribed coefficients ?\n\nFor degree six, use the universal reading supplied by §4. For every prime power $q$ with $3\\mid q^6-1$ and every prescribed linear coefficient $c_1\\in\\mathbb F_q$ and constant coefficient $c_0\\in\\mathbb F_q^\\times$, does there exist a monic irreducible polynomial of degree six over $\\mathbb F_q$ with those coefficients whose root is 3-primitive and 1-normal in $\\mathbb F_{q^6}$ over $\\mathbb F_q$?",
+      "title": "Degree-six 3-primitive 1-normal polynomials with prescribed coefficients"
+    },
+    "zh": {
+      "contribution": "本条目单独收录六次情形，说明从论文中采用的全称有限域和系数范围，并用 Lean 记录等价的存在性命题。原文审查支持这一对应关系。本次审查尚未确认经过验证的解答。",
+      "credit": "Kaustav Chatterjee、Rajendra K. Sharma 和 Shailesh K. Tiwari 在他们发表于二〇二五年四月的论文的开放问题部分提出了这一问题。论文前一节给出了系数和有限域的相关背景。",
+      "motivation": "有限域中有许多不可约多项式，但若同时要求根具有指定的乘法阶，且其共轭元素张成的空间只比整个扩域少一个维度，就更难自由选定多项式的系数。本题询问，在每个符合条件的有限域上，能否预先指定六次多项式的最后两个系数，其中常数项必须非零。",
+      "statement": "原文第 17 页的问题同时涉及两个次数。对于 $m=5,6$，在 $\\mathbb F_q$ 上是否存在末两项系数给定的 $m$ 次 3-本原 1-正规多项式？\n\n六次情形采用第 4 节给出的全称解读。对满足 $3\\mid q^6-1$ 的每个素数幂 $q$，以及任意给定的一次项系数 $c_1\\in\\mathbb F_q$ 和常数项系数 $c_0\\in\\mathbb F_q^\\times$，在 $\\mathbb F_q$ 上是否存在具有这两个系数的首一不可约六次多项式，使其根在 $\\mathbb F_{q^6}$ 中关于 $\\mathbb F_q$ 是 3-本原且 1-正规的？",
+      "title": "末两项系数给定的六次 3-本原 1-正规多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-045048-54E6-DegreeSixPolynomialsWithPrescribedCoefficients",
+  "review_scope": {
+    "boundary_cases": "The base field has at least two elements, so q^6 - 1 is positive and natural subtraction is exact. Characteristic three is excluded by the order divisibility condition. The two-element field and characteristic two in general remain included. Zero a is allowed, zero b is excluded, and a witness must be nonzero since its norm is b. No extra restriction to attainable norms or convenient characteristics has been imposed.",
+    "correspondence": {
+      "conclusion": "For each such field extension and pair, a single element must satisfy exact order, relative inverse trace, relative norm and exact conjugate-span rank simultaneously. Rank five implies the element generates the extension, so its monic minimal polynomial is irreducible of degree six. The trace and norm give its linear coefficient -a and constant coefficient b.",
+      "correspondence": "The hypotheses and four conjuncts match the disclosed degree-six source reading. Conversely a monic irreducible polynomial of degree six over the base field with the prescribed coefficients and the stipulated kind of root gives a witness to all four conjuncts in the degree-six extension. Negation bijectively parametrizes the possible linear coefficients. The rank condition supplies the full degree without an independent polynomial witness.",
+      "definitions": "A 3-primitive element generates the subgroup of index three of the multiplicative group, hence has order (q^6 - 1)/3. A 1-normal element in a degree-six extension has a base-field span of its six Frobenius conjugates of dimension 6 - 1 = 5. Relative trace of the inverse equals the fifth elementary symmetric function divided by the sixth, and relative norm is the sixth. For even degree the linear coefficient is minus the fifth symmetric function and the constant coefficient is the sixth.",
+      "hypotheses": "The base and extension are finite fields with a base-field algebra structure, base cardinality q and degree six. Divisibility by three of q^6 - 1 is necessary for the stipulated multiplicative order. For degree six it is equivalent to q not being divisible by three. Every base-field a and every nonzero base-field b are allowed.",
+      "reviewer": "site-review-6BpZVePrVobDg2Rrv6tgAXmtn7hZBrtGZiusTXJzBP4",
+      "scope": "The source leaves the quantifiers unstated in the second bullet on page 17. The frozen README explicitly adopts the universal reading from Section 4 on page 11, including all admissible fields and all pairs with nonzero constant coefficient. The separate degree-four conditions belong to the first bullet. Review concerns source correspondence of this degree-six projection. The supplied certificate is context only and proof status is unverified.",
+      "source_statement": "Page 17, Section 5, second bullet asks about degrees five and six and the last two prescribed coefficients of a 3-primitive 1-normal polynomial. This entry takes the degree-six component alone. Page 11, Section 4 begins with the monic polynomial, the elementary-symmetric coefficient convention and the inverse-trace and norm conditions for any base-field parameter a and nonzero parameter b."
+    },
+    "dependencies": "The frozen proposition imports Mathlib.FieldTheory.Finite.Trace and Mathlib.FieldTheory.Finite.GaloisField. The correspondence uses standard finite-field facts, namely cyclic multiplicative groups, the Frobenius description of conjugates, trace and norm, the tower law, and the elementary-symmetric coefficient formula. The review is static against the named frozen files and paper pages. Elaboration, kernel verification and any proof or disproof remain unverified.",
+    "domains": "K and L are finite fields and their algebra map is injective. Their extension degree is six, so their sizes are q and q^6. Quantifying over field representatives and their algebra structure covers the finite extension up to isomorphism over the base field. Nat.card binds q to the actual positive size of K and the pair and element variables belong to their required fields.",
+    "nonvacuity": "There are finite extensions of degree six in the stated domain, for example the extension of the two-element field with 64 elements, and the pair with a zero linear parameter and b one satisfies the hypotheses. The existence of a witness to the conclusion is the question itself, and the field and pair hypotheses do not assume this existence.",
+    "preparer": "site-publication-ec94111d4edd1ebfe596933efdba4810c328c7c3",
+    "reviewer": "site-review-6BpZVePrVobDg2Rrv6tgAXmtn7hZBrtGZiusTXJzBP4",
+    "source_sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3",
+    "target_digest": "2a8d6c9f60fc29564d3e51c50977bacc59a3c27e3b5075b31793cbcc33a7958d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kaustav Chatterjee",
+      "Rajendra K. Sharma",
+      "Shailesh K. Tiwari"
+    ],
+    "locator": "Section 5, second bullet, page 17 (degree-six clause). See Section 4, page 11, for the coefficient parameters.",
+    "path": "README.md",
+    "prior_credit": "Chatterjee, Sharma, and Tiwari pose the question in the cited 2025 version.",
+    "revision": "ec94111d4edd1ebfe596933efdba4810c328c7c3",
+    "sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3"
+  },
+  "source_digest": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3",
+  "sources": {
+    "README.md": {
+      "sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.Trace\nimport Mathlib.FieldTheory.Finite.GaloisField\n\n\n/-- The universal degree-six reading of arXiv:2501.04999v3, §5, second bullet,\nusing the field and pair ranges from §4. The linear and degree-zero coefficients\nare `-a` and `b`, respectively. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K L : Type) [Field K] [Finite K] [Field L] [Finite L] [Algebra K L],\n    ∀ q : ℕ, Nat.card K = q → Module.finrank K L = 6 →\n      3 ∣ q ^ 6 - 1 →\n      ∀ a b : K, b ≠ 0 →\n        ∃ x : L, orderOf x = (q ^ 6 - 1) / 3 ∧\n          Algebra.trace K L x⁻¹ = a * b⁻¹ ∧\n          Algebra.norm K x = b ∧\n          Module.finrank K\n            (Submodule.span K (Set.range fun i : Fin 6 => x ^ (q ^ i.val))) = 5\n",
+    "state": "preparing",
+    "target_digest": "2a8d6c9f60fc29564d3e51c50977bacc59a3c27e3b5075b31793cbcc33a7958d"
+  },
+  "target_id": "proposition"
+}
