@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-045048-54E6-DegreeSixPolynomialsWithPrescribedCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2a8d6c9f60fc29564d3e51c50977bacc59a3c27e3b5075b31793cbcc33a7958d",
+      "source": {
+        "revision": "ec94111d4edd1ebfe596933efdba4810c328c7c3",
+        "path": "README.md",
+        "sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3",
+        "authors": [
+          "Kaustav Chatterjee",
+          "Rajendra K. Sharma",
+          "Shailesh K. Tiwari"
+        ],
+        "locator": "Section 5, second bullet, page 17 (degree-six clause). See Section 4, page 11, for the coefficient parameters.",
+        "prior_credit": "Chatterjee, Sharma, and Tiwari pose the question in the cited 2025 version."
+      },
+      "reading": {
+        "en": {
+          "statement": "The original question on page 17 covers both degrees.\n\n> For $m=5,6$, does there exists a 3-primitive 1-normal polynomial over $\\mathbb F_q$ of degree $m$ with last two prescribed coefficients ?\n\nFor degree six, use the universal reading supplied by §4. For every prime power $q$ with $3\\mid q^6-1$ and every prescribed linear coefficient $c_1\\in\\mathbb F_q$ and constant coefficient $c_0\\in\\mathbb F_q^\\times$, does there exist a monic irreducible polynomial of degree six over $\\mathbb F_q$ with those coefficients whose root is 3-primitive and 1-normal in $\\mathbb F_{q^6}$ over $\\mathbb F_q$?",
+          "title": "Degree-six 3-primitive 1-normal polynomials with prescribed coefficients",
+          "value": "Records the degree-six question with explicit field and coefficient ranges and makes the exact multiplicative order and Frobenius span dimension available in Lean."
+        },
+        "zh": {
+          "statement": "原文第 17 页的问题同时涉及两个次数。对于 $m=5,6$，在 $\\mathbb F_q$ 上是否存在末两项系数给定的 $m$ 次 3-本原 1-正规多项式？\n\n六次情形采用第 4 节给出的全称解读。对满足 $3\\mid q^6-1$ 的每个素数幂 $q$，以及任意给定的一次项系数 $c_1\\in\\mathbb F_q$ 和常数项系数 $c_0\\in\\mathbb F_q^\\times$，在 $\\mathbb F_q$ 上是否存在具有这两个系数的首一不可约六次多项式，使其根在 $\\mathbb F_{q^6}$ 中关于 $\\mathbb F_q$ 是 3-本原且 1-正规的？",
+          "title": "末两项系数给定的六次 3-本原 1-正规多项式",
+          "value": "明确写出六次问题中有限域和系数的范围，并在 Lean 中表达精确的乘法阶与弗罗贝尼乌斯共轭张成空间的维数。"
+        }
+      }
+    }
+  }
 }
