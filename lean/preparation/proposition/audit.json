@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The second bullet includes degree five as another component. This frozen entry selects degree six and imports none of the degree-four first bullet's conditions.",
+      "clause": "degree-six",
+      "conclusion": "The existential witness with conjugate-span rank five generates a degree-six extension and therefore determines a polynomial of exactly the selected degree.",
+      "definitions": "The degree of a finite field extension is its vector-space dimension over the base field, so Module.finrank K L = 6 encodes the extension of degree six.",
+      "dependencies": "The argument identifies the degree-six extension via finite-dimensional vector-space rank, then uses the tower law and the conjugate-span condition to establish the witness's degree.",
+      "hypotheses": "The cardinality hypothesis fixes q and the degree hypothesis fixes six. The divisibility and coefficient hypotheses in the remaining lines govern precisely this component.",
+      "nonvacuity": "A degree-six extension exists over every finite field. For example the two-element base field has a degree-six extension and meets the order divisibility condition.",
+      "quantifiers": "The second bullet on page 17 lists the two degrees. Fixing the extension rank at six isolates its degree-six question, with the universal quantifiers disclosed by the README.",
+      "scope_and_credit": "The source is Chatterjee, Sharma and Tiwari, arXiv:2501.04999v3, Section 5, second bullet, page 17. The README discloses the universal reading from page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime powers of characteristic three fail the divisibility test. Both remaining residue classes are included, including even q and q = 2. Finite fields are nontrivial, so q = 0 and q = 1 cannot occur.",
+      "clause": "field-scope",
+      "conclusion": "A witness is required for every admissible extension and every allowed pair. Isomorphic finite-field representatives preserve all the order, field and vector-space operations in the conclusion.",
+      "definitions": "A finite field has prime-power cardinality and a finite extension of degree six has cardinality q^6. Its multiplicative group has q^6 - 1 elements.",
+      "dependencies": "The field instances, Nat.card, Algebra and Module.finrank encode the domain. The correspondence uses finite-field classification, cardinality of a finite extension and multiplicative-group order.",
+      "hypotheses": "The hypothesis 3 ∣ q ^ 6 - 1 ensures the index-three order is integral. Modulo three, exactly the nonzero residue classes have sixth power one. No degree-four restriction appears.",
+      "nonvacuity": "At q = 2 the multiplicative group of the degree-six extension has order 63, divisible by three. The universal antecedents are satisfiable and introduce no witness assumption.",
+      "quantifiers": "The target quantifies universally over K, L, their field structures and algebra, and q, with q forced to equal the finite cardinality of the base field.",
+      "scope_and_credit": "Page 11 supplies the Section 4 context, and page 17 puts the degree-four conditions in its separate first bullet. The universal scope is an explicitly disclosed reading of the authors' second bullet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero a remains within scope. Nonzero b permits its inverse. In characteristic two, negation fixes a, so the signed coefficient rule still applies without excluding the field.",
+      "clause": "coefficient-pair",
+      "conclusion": "For the degree-six minimal polynomial of a nonzero witness, the constant coefficient is its norm b and the linear coefficient is minus the norm times the trace of its inverse, giving -a.",
+      "definitions": "For degree six the monic polynomial has linear coefficient -a and constant coefficient b under the symmetric coefficient convention on page 11. Every desired linear coefficient corresponds to exactly one a by negation.",
+      "dependencies": "This correspondence uses the expansion of the product of the six linear factors of the minimal polynomial, relative trace and norm, and the rank condition ensuring full degree.",
+      "hypotheses": "The sole pair restriction is b ≠ 0, which matches the source. The field and degree conditions precede the pair quantifiers, and no condition restricting attainable norm values has been added.",
+      "nonvacuity": "The pair a = 0, b = 1 is available in every base field. Every admissible coefficient pair is represented, and feasibility of a witness remains part of the problem.",
+      "quantifiers": "Section 4 on page 11 says for any a in the base field and b in its nonzero elements. The Lean target universally binds both parameters before the existential witness.",
+      "scope_and_credit": "The authors' Section 4 on page 11 provides the universal pair statement and coefficient signs. The README's c_1 and c_0 notation makes this parametrization explicit for degree six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every admitted q, including q = 2, q^6 - 1 is positive. The nonzero norm excludes zero and permits interpretation in the multiplicative group.",
+      "clause": "multiplicative-order",
+      "conclusion": "The equality requires x to have order (q^6 - 1)/3, exactly the index-three multiplicative condition. The common witness also has the prescribed nonzero norm.",
+      "definitions": "Three-primitive means multiplicative order one third of the order of the full multiplicative group. The expression orderOf x encodes exact order rather than an upper bound or divisibility alone.",
+      "dependencies": "This interpretation uses finite-field multiplicative-group cardinality and cyclicity, the standard 3-primitive definition, and Mathlib's orderOf on a field element.",
+      "hypotheses": "The size of the extension is q^6 and three divides q^6 - 1. Division by three is therefore exact in the natural-number expression.",
+      "nonvacuity": "The order condition is meaningful in the cyclic group of the finite extension because the stated order divides its size. The other conditions still have to hold simultaneously.",
+      "quantifiers": "For every admissible field and pair the existentially quantified x is subject to the exact order condition together with the subsequent trace, norm and rank conjuncts.",
+      "scope_and_credit": "The 3-primitive qualifier appears in the authors' Section 5 second bullet on page 17 and Section 4 on page 11. The frozen order equality implements that qualifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case a = 0 requires trace zero and is included. Both inverses are legitimate even in characteristic two because x and b are nonzero.",
+      "clause": "inverse-trace",
+      "conclusion": "The target requires the inverse trace to equal the prescribed quotient. Multiplying that trace by the norm yields the fifth elementary symmetric coefficient parameter a, hence the actual linear coefficient -a.",
+      "definitions": "Algebra.trace K L is the relative field trace in the displayed algebra. Applied to x⁻¹ it sums the six inverse Frobenius conjugates, and a * b⁻¹ is the field quotient a/b.",
+      "dependencies": "Relative trace in a finite field extension is the sum of conjugates. The identity between inverse trace, norm and the fifth elementary symmetric function supplies the polynomial coefficient correspondence.",
+      "hypotheses": "The norm equality with b ≠ 0 ensures x is nonzero, and the pair hypothesis ensures b is invertible. The relative extension degree is six.",
+      "nonvacuity": "For every nonzero b the quotient is defined, and varying a covers every base-field value. No trace feasibility assumption reduces the universal pair range.",
+      "quantifiers": "The relative inverse trace is required for the same witness x for every a and nonzero b in K, exactly as stated in Section 4 on page 11.",
+      "scope_and_credit": "The equation is directly supported by the authors' Section 4 on page 11, including their use of inverse trace with a divided by b.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows every nonzero b in K, including one, even when the simultaneous order and norm constraints might prevent a witness. The two-element field has only one such b.",
+      "clause": "norm",
+      "conclusion": "Since six is even, the constant coefficient of the monic degree-six minimal polynomial equals the sixth elementary symmetric function, namely the relative norm b.",
+      "definitions": "Algebra.norm K x is the relative norm along the K-algebra L, giving the product of the six Frobenius conjugates of x.",
+      "dependencies": "The norm of a finite separable extension is the product of field conjugates, and the constant coefficient of a monic polynomial of even degree is that product.",
+      "hypotheses": "The finite extension has degree six and b is a nonzero base-field element. Thus a witness satisfying this equality is nonzero.",
+      "nonvacuity": "Every base field contains one as a permitted b. The norm constraint is an actual existence requirement and does not establish existence by hypothesis.",
+      "quantifiers": "For each allowed pair the same x must have relative norm equal to the universally prescribed nonzero b in the base field.",
+      "scope_and_credit": "The authors prescribe NFqm /Fq of the element to equal b on page 11. The target preserves this relative norm equation and the full specified b range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All six indices occur, including the zeroth conjugate x. The equality excludes both full rank six and ranks below five, and is valid when the characteristic divides the extension degree.",
+      "clause": "conjugate-rank",
+      "conclusion": "One-normality requires that the span have dimension one less than the extension degree, exactly five. If x lay in a proper intermediate field, that field would contain these conjugates and have degree at most three by the tower law, contradicting rank five.",
+      "definitions": "Set.range over Fin 6 lists x raised to q to the powers zero through five, meaning the six q-Frobenius conjugates. Submodule.span K takes their base-field linear span, and Module.finrank measures its dimension.",
+      "dependencies": "The standard definition of k-normality by conjugate-span dimension, the finite-field Frobenius description and the tower law justify the rank clause and the full-degree inference.",
+      "hypotheses": "The hypotheses identify a finite field extension of degree six over the field of size q. Its q-power Frobenius is the generator of the relative Galois group.",
+      "nonvacuity": "The extension has vector-space dimension six so a rank-five requirement is a meaningful condition. It imposes exactly the desired deficit and is not built into the hypotheses.",
+      "quantifiers": "For every allowed field and pair, the single witness satisfying order, inverse trace and norm must also satisfy the rank equality.",
+      "scope_and_credit": "Page 17 uses the 1-normal qualifier in both open-problem bullets and Section 4 on page 11 uses it for the same type of element. The README states the rank definition explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument covers all admitted characteristics, including characteristic two where the minus sign agrees with plus. It imposes exact degree and irreducibility without a separate explicit polynomial variable.",
+      "clause": "polynomial-existence",
+      "conclusion": "The monic minimal polynomial is irreducible and has constant coefficient b and linear coefficient -a by the trace and norm formulas. Its root satisfies the precise multiplicative order and one-normality. Conversely any such polynomial and root in the degree-six extension satisfy the four witness conditions.",
+      "definitions": "The witness determines its monic minimal polynomial. Finite field extensions are separable, and the full-degree witness has six distinct Frobenius conjugates constituting its roots.",
+      "dependencies": "The equivalence uses the intermediate-field degree constraints, separability and Frobenius conjugates, the minimal polynomial, the trace and norm identities and the exact rank and order interpretations.",
+      "hypotheses": "Rank five rules out every proper intermediate field of degrees one, two or three. Thus the minimal polynomial has degree six. The prescribed nonzero norm rules out a zero root.",
+      "nonvacuity": "The field and pair hypotheses hold in genuine finite extensions, and none includes an existence assumption for the polynomial. Whether the four conditions can be met for each pair is left to proof or disproof.",
+      "quantifiers": "The target requires existence after universal quantification over the field and prescribed pair, so one witness must satisfy all four conditions simultaneously.",
+      "scope_and_credit": "This is the degree-six projection of the authors' page 17 second bullet, with the explicitly disclosed page 11 scope. The contextual certificate does not supply accepted proof evidence for this review.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6721a9cf433f7202bc126017617a67b62ccba258ee668c58a754a50945030cfd",
+  "repository": "lean4human/L4H-20261218-045048-54E6-DegreeSixPolynomialsWithPrescribedCoefficients",
+  "reviewer_operation": "site-review-6BpZVePrVobDg2Rrv6tgAXmtn7hZBrtGZiusTXJzBP4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 17 second bullet contains the two degrees and the two prescribed coefficients. The degree-six selection is stated directly in the README. Page 11 Section 4 supplies the monic alternating-sign coefficient expansion and states the inverse-trace and norm equations for any a in the base field and any nonzero b. Although the second bullet does not spell out the universal quantifiers, the README discloses this reading precisely. The order divisibility follows from three-primitivity. The degree-four conditions in the preceding bullet are not imported. The audit covers the exact degree, all admissible finite fields, all pairs, the signed actual linear coefficient and constant coefficient, exact multiplicative order, inverse trace, norm, one-normal conjugate-span rank, and the equivalence with existence of the monic irreducible polynomial. Full degree follows from rank five because proper intermediate fields have degree at most three. Conversely a root of a polynomial of the specified kind in the degree-six extension satisfies the four Lean conjuncts. These findings address the source interpretation and frozen statement. The certificate was read for context only. No accepted proof or disproof is claimed.",
+  "source_digest": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3",
+  "target_id": "proposition"
+}
