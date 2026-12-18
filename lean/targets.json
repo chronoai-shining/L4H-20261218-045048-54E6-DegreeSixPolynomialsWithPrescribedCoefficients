@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2a8d6c9f60fc29564d3e51c50977bacc59a3c27e3b5075b31793cbcc33a7958d",
-      "source": {
-        "revision": "ec94111d4edd1ebfe596933efdba4810c328c7c3",
-        "path": "README.md",
-        "sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3",
-        "authors": [
-          "Kaustav Chatterjee",
-          "Rajendra K. Sharma",
-          "Shailesh K. Tiwari"
-        ],
-        "locator": "Section 5, second bullet, page 17 (degree-six clause). See Section 4, page 11, for the coefficient parameters.",
-        "prior_credit": "Chatterjee, Sharma, and Tiwari pose the question in the cited 2025 version."
-      },
       "reading": {
         "en": {
           "statement": "The original question on page 17 covers both degrees.\n\n> For $m=5,6$, does there exists a 3-primitive 1-normal polynomial over $\\mathbb F_q$ of degree $m$ with last two prescribed coefficients ?\n\nFor degree six, use the universal reading supplied by §4. For every prime power $q$ with $3\\mid q^6-1$ and every prescribed linear coefficient $c_1\\in\\mathbb F_q$ and constant coefficient $c_0\\in\\mathbb F_q^\\times$, does there exist a monic irreducible polynomial of degree six over $\\mathbb F_q$ with those coefficients whose root is 3-primitive and 1-normal in $\\mathbb F_{q^6}$ over $\\mathbb F_q$?",
@@ -37,7 +23,45 @@
           "title": "末两项系数给定的六次 3-本原 1-正规多项式",
           "value": "明确写出六次问题中有限域和系数的范围，并在 Lean 中表达精确的乘法阶与弗罗贝尼乌斯共轭张成空间的维数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The base field has at least two elements, so q^6 - 1 is positive and natural subtraction is exact. Characteristic three is excluded by the order divisibility condition. The two-element field and characteristic two in general remain included. Zero a is allowed, zero b is excluded, and a witness must be nonzero since its norm is b. No extra restriction to attainable norms or convenient characteristics has been imposed.",
+        "correspondence": {
+          "conclusion": "For each such field extension and pair, a single element must satisfy exact order, relative inverse trace, relative norm and exact conjugate-span rank simultaneously. Rank five implies the element generates the extension, so its monic minimal polynomial is irreducible of degree six. The trace and norm give its linear coefficient -a and constant coefficient b.",
+          "correspondence": "The hypotheses and four conjuncts match the disclosed degree-six source reading. Conversely a monic irreducible polynomial of degree six over the base field with the prescribed coefficients and the stipulated kind of root gives a witness to all four conjuncts in the degree-six extension. Negation bijectively parametrizes the possible linear coefficients. The rank condition supplies the full degree without an independent polynomial witness.",
+          "definitions": "A 3-primitive element generates the subgroup of index three of the multiplicative group, hence has order (q^6 - 1)/3. A 1-normal element in a degree-six extension has a base-field span of its six Frobenius conjugates of dimension 6 - 1 = 5. Relative trace of the inverse equals the fifth elementary symmetric function divided by the sixth, and relative norm is the sixth. For even degree the linear coefficient is minus the fifth symmetric function and the constant coefficient is the sixth.",
+          "hypotheses": "The base and extension are finite fields with a base-field algebra structure, base cardinality q and degree six. Divisibility by three of q^6 - 1 is necessary for the stipulated multiplicative order. For degree six it is equivalent to q not being divisible by three. Every base-field a and every nonzero base-field b are allowed.",
+          "reviewer": "site-review-6BpZVePrVobDg2Rrv6tgAXmtn7hZBrtGZiusTXJzBP4",
+          "scope": "The source leaves the quantifiers unstated in the second bullet on page 17. The frozen README explicitly adopts the universal reading from Section 4 on page 11, including all admissible fields and all pairs with nonzero constant coefficient. The separate degree-four conditions belong to the first bullet. Review concerns source correspondence of this degree-six projection. The supplied certificate is context only and proof status is unverified.",
+          "source_statement": "Page 17, Section 5, second bullet asks about degrees five and six and the last two prescribed coefficients of a 3-primitive 1-normal polynomial. This entry takes the degree-six component alone. Page 11, Section 4 begins with the monic polynomial, the elementary-symmetric coefficient convention and the inverse-trace and norm conditions for any base-field parameter a and nonzero parameter b."
+        },
+        "dependencies": "The frozen proposition imports Mathlib.FieldTheory.Finite.Trace and Mathlib.FieldTheory.Finite.GaloisField. The correspondence uses standard finite-field facts, namely cyclic multiplicative groups, the Frobenius description of conjugates, trace and norm, the tower law, and the elementary-symmetric coefficient formula. The review is static against the named frozen files and paper pages. Elaboration, kernel verification and any proof or disproof remain unverified.",
+        "domains": "K and L are finite fields and their algebra map is injective. Their extension degree is six, so their sizes are q and q^6. Quantifying over field representatives and their algebra structure covers the finite extension up to isomorphism over the base field. Nat.card binds q to the actual positive size of K and the pair and element variables belong to their required fields.",
+        "evidence": {
+          "audit_sha256": "cda8cc7930f215184aeb09123006db343627d929a3cf3584860e224c62e94002",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6721a9cf433f7202bc126017617a67b62ccba258ee668c58a754a50945030cfd"
+        },
+        "nonvacuity": "There are finite extensions of degree six in the stated domain, for example the extension of the two-element field with 64 elements, and the pair with a zero linear parameter and b one satisfies the hypotheses. The existence of a witness to the conclusion is the question itself, and the field and pair hypotheses do not assume this existence.",
+        "preparer": "site-publication-ec94111d4edd1ebfe596933efdba4810c328c7c3",
+        "reviewer": "site-review-6BpZVePrVobDg2Rrv6tgAXmtn7hZBrtGZiusTXJzBP4",
+        "source_sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3",
+        "target_digest": "2a8d6c9f60fc29564d3e51c50977bacc59a3c27e3b5075b31793cbcc33a7958d"
+      },
+      "source": {
+        "authors": [
+          "Kaustav Chatterjee",
+          "Rajendra K. Sharma",
+          "Shailesh K. Tiwari"
+        ],
+        "locator": "Section 5, second bullet, page 17 (degree-six clause). See Section 4, page 11, for the coefficient parameters.",
+        "path": "README.md",
+        "prior_credit": "Chatterjee, Sharma, and Tiwari pose the question in the cited 2025 version.",
+        "revision": "ec94111d4edd1ebfe596933efdba4810c328c7c3",
+        "sha256": "1c8e85ab4c08e31c23f43deb8019e6e6cf9eda1c1095891b56cb473a18c205e3"
+      },
+      "state": "ready",
+      "target_digest": "2a8d6c9f60fc29564d3e51c50977bacc59a3c27e3b5075b31793cbcc33a7958d"
     }
   }
 }
